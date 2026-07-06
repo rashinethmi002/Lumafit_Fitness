@@ -1,0 +1,547 @@
+/* ── Root & Layout ── */
+:root {
+  --accent: #3b82f6;
+  --accent-soft: #3b82f615;
+}
+
+.sf-root {
+  min-height: 100vh;
+  background: var(--sf-bg, #0d1b2e);
+  color: var(--sf-text, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 80px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Light mode override — applied via .light class on <body> or parent */
+.light .sf-root,
+body.light .sf-root {
+  --sf-bg: #f4f6fa;
+  --sf-text: #1a2233;
+  --sf-card: #ffffff;
+  --sf-card-border: #e2e8f0;
+  --sf-label: #1a2233;
+  --sf-desc: #64748b;
+  --sf-section-icon-bg: #f1f5f9;
+  --sf-section-icon-color: var(--accent);
+  --sf-row-hover: #f8fafc;
+  --sf-input-bg: #f8fafc;
+  --sf-input-border: #cbd5e1;
+  --sf-input-text: #1a2233;
+  --sf-toggle-off: #cbd5e1;
+  --sf-header-border: #e2e8f0;
+  --sf-save-bg: var(--accent);
+  --sf-save-text: #fff;
+  --sf-avatar-bg: var(--accent);
+  --sf-avatar-text: #fff;
+}
+
+/* Dark mode defaults */
+.sf-root {
+  --sf-bg: #0d1b2e;
+  --sf-text: #e2e8f0;
+  --sf-card: #131f35;
+  --sf-card-border: #1e2d45;
+  --sf-label: #e2e8f0;
+  --sf-desc: #7a90aa;
+  --sf-section-icon-bg: #1a2a42;
+  --sf-section-icon-color: var(--accent);
+  --sf-row-hover: #162032;
+  --sf-input-bg: #1a2a42;
+  --sf-input-border: #1e3a5a;
+  --sf-input-text: #e2e8f0;
+  --sf-toggle-off: #2a3f5a;
+  --sf-header-border: #1e2d45;
+  --sf-save-bg: var(--accent);
+  --sf-save-text: #fff;
+  --sf-avatar-bg: var(--accent);
+  --sf-avatar-text: #fff;
+}
+
+/* ── Page Header ── */
+.sf-page-header {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--sf-header-border);
+}
+
+.sf-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--sf-label);
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.sf-page-sub {
+  font-size: 14px;
+  color: var(--sf-desc);
+  margin: 0;
+}
+
+/* ── Content wrapper ── */
+.sf-content {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Section ── */
+.sf-section {
+  background: var(--sf-card);
+  border: 1px solid var(--sf-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.sf-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--sf-card-border);
+}
+
+.sf-section-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--sf-section-icon-bg);
+  color: var(--sf-section-icon-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sf-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sf-label);
+  margin: 0 0 2px;
+}
+
+.sf-section-sub {
+  font-size: 12px;
+  color: var(--sf-desc);
+  margin: 0;
+}
+
+.sf-section-body {
+  padding: 4px 0;
+}
+
+/* ── Row ── */
+.sf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 20px;
+  transition: background 0.15s;
+}
+
+.sf-row:hover {
+  background: var(--sf-row-hover);
+}
+
+.sf-row + .sf-row {
+  border-top: 1px solid var(--sf-card-border);
+}
+
+.sf-row--danger .sf-row-label {
+  color: #ef4444;
+}
+
+.sf-row-text { flex: 1; min-width: 0; }
+
+.sf-row-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sf-label);
+  margin: 0 0 2px;
+}
+
+.sf-row-desc {
+  font-size: 12px;
+  color: var(--sf-desc);
+  margin: 0;
+}
+
+.sf-row-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-row-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Toggle ── */
+.sf-toggle {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--sf-toggle-off);
+  border: none;
+  cursor: pointer;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.sf-toggle--on {
+  background: var(--accent);
+}
+
+.sf-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  display: block;
+}
+
+.sf-toggle--on .sf-toggle-thumb {
+  transform: translateX(18px);
+}
+
+/* ── Select ── */
+.sf-select {
+  background: var(--sf-input-bg);
+  border: 1px solid var(--sf-input-border);
+  border-radius: 8px;
+  color: var(--sf-input-text);
+  font-size: 13px;
+  padding: 7px 10px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sf-select:focus {
+  border-color: var(--accent);
+}
+
+/* ── Time Input ── */
+.sf-time-input {
+  background: var(--sf-input-bg);
+  border: 1px solid var(--sf-input-border);
+  border-radius: 8px;
+  color: var(--sf-input-text);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sf-time-input:focus {
+  border-color: var(--accent);
+}
+
+/* ── Theme Switch ── */
+.sf-theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-theme-icon {
+  color: var(--sf-desc);
+  transition: color 0.2s;
+}
+
+.sf-theme-icon--active {
+  color: var(--accent);
+}
+
+/* ── Accent Color Picker ── */
+.sf-color-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sf-color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.sf-color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.sf-color-swatch--active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--accent);
+  transform: scale(1.1);
+}
+
+/* ── Unit Toggle ── */
+.sf-unit-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.sf-unit-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--sf-input-border);
+  background: var(--sf-input-bg);
+  color: var(--sf-desc);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sf-unit-btn--active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Rest Timer ── */
+.sf-rest-timer {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sf-timer-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--sf-input-border);
+  background: var(--sf-input-bg);
+  color: var(--sf-desc);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sf-timer-btn--active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Profile Card ── */
+.sf-profile-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 20px;
+}
+
+.sf-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sf-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf-avatar-edit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sf-card);
+  border: 1px solid var(--sf-card-border);
+  color: var(--sf-desc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.sf-avatar-edit:hover {
+  color: var(--accent);
+}
+
+.sf-profile-info { flex: 1; }
+
+.sf-profile-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sf-label);
+  margin: 0 0 3px;
+}
+
+.sf-profile-email {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.sf-profile-bio {
+  font-size: 13px;
+  color: var(--sf-desc);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+/* ── Profile Form ── */
+.sf-profile-form { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.sf-input-group { display: flex; flex-direction: column; gap: 4px; }
+
+.sf-input-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sf-desc);
+}
+
+.sf-input-group input,
+.sf-input-group textarea {
+  background: var(--sf-input-bg);
+  border: 1px solid var(--sf-input-border);
+  border-radius: 8px;
+  color: var(--sf-input-text);
+  font-size: 14px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  font-family: inherit;
+}
+
+.sf-input-group input:focus,
+.sf-input-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.sf-profile-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ── Buttons ── */
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 14px;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+
+.sf-btn--sm { padding: 6px 12px; font-size: 12px; }
+
+.sf-btn--primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.sf-btn--primary:hover { opacity: 0.88; }
+
+.sf-btn--outline {
+  background: transparent;
+  border-color: var(--sf-input-border);
+  color: var(--sf-label);
+}
+
+.sf-btn--outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sf-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-desc);
+}
+
+.sf-btn--ghost:hover { color: var(--sf-label); background: var(--sf-row-hover); }
+
+.sf-btn--danger {
+  background: transparent;
+  border-color: #ef444440;
+  color: #ef4444;
+}
+
+.sf-btn--danger:hover { background: #ef444415; }
+
+/* ── Save Button ── */
+.sf-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.sf-save-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.sf-save-btn--saved {
+  background: #10b981;
+}
+
+/* ── Inline icons ── */
+.sf-inline-icon { color: var(--accent); }
+.sf-inline-icon--muted { color: var(--sf-desc); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .sf-root { padding: 20px 12px 60px; }
+  .sf-page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .sf-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sf-profile-card { flex-direction: column; }
+  .sf-rest-timer { flex-wrap: wrap; }
+}
